@@ -225,16 +225,26 @@ Structure d'un dépôt d'entreprise :
 
 ```text
 acme-company/
+├── CLAUDE.md       charge le modèle de fonctionnement et les fiches des agents depuis possad/
 ├── company/        mémoire de l'entreprise (fichiers ci-dessous)
 ├── documents/      documents de référence validés : business plan, pitch deck, supports de communication
 ├── tasks/          un dossier par tâche : AAAA-MM-JJ-sujet-court/ (section 3.2)
-└── private/        pièces brutes sensibles, ignoré par Git, jamais envoyé sur GitHub
+├── private/        pièces brutes sensibles, ignoré par Git, jamais envoyé sur GitHub
+└── possad/         clone de POSSAD-Off (la méthode et les agents), ignoré par Git
 ```
 
-**Où se trouve le dépôt d'entreprise en local.** Il est cloné dans le dossier `private/` de `POSSAD-Off`,
-par exemple `POSSAD-Off/private/acme-company/`. Ce dossier est ignoré par Git, noms compris : le dépôt d'entreprise
-n'est sauvegardé que dans son propre dépôt privé. En ouvrant `POSSAD-Off`, les agents voient donc à la fois
-leurs fiches et la mémoire de l'entreprise. Le mode d'emploi est dans `private/README.md`.
+**On ouvre le dépôt de l'entreprise, pas `POSSAD-Off`.** C'est le dépôt d'entreprise qui contient `POSSAD-Off`,
+cloné dans un dossier `possad/` ignoré par Git, et non l'inverse. Ainsi :
+
+- les agents ne voient **qu'une entreprise à la fois** : aucun risque de mélanger les données de deux entreprises ;
+- la méthode reste à **un seul endroit** : `POSSAD-Off`, sauvegardé dans son propre dépôt public ;
+- `possad/` n'est jamais versionné dans le dépôt d'entreprise : il n'y a donc aucune copie à maintenir.
+
+Le dépôt d'entreprise n'est pas autonome : sans `possad/`, il n'a pas d'agents. Son `README.md` le rappelle.
+
+**Avec une session Claude dans le cloud**, le dépôt d'entreprise et `POSSAD-Off` sont ajoutés tous les deux au projet :
+ils sont alors téléchargés **côte à côte**, et non l'un dans l'autre. Le Chief of Staff cherche donc la méthode
+dans `possad/` ou, à défaut, dans le dépôt `POSSAD-Off` voisin.
 
 Pourquoi deux dépôts : les données réelles sont **sauvegardées et historisées** sur GitHub (ce qu'un dossier ignoré par Git ne permet pas),
 la séparation avec le dépôt public est nette, et chaque entreprise a sa mémoire, sans mélange.
@@ -259,8 +269,12 @@ dans `documents/`. Les chiffres clés qu'il contient sont reportés dans `compan
 
 ✅ Validé par le dirigeant : les quatre fichiers de `company/` suffisent pour démarrer.
 
-✅ **[H14] validée** : les fiches des agents sont maintenues dans `POSSAD-Off` et **recopiées** dans chaque dépôt d'entreprise quand elles changent.
-Une synchronisation automatique sera étudiée quand il y aura plusieurs entreprises.
+✅ **[H14] validée** : les fiches des agents ne sont **jamais recopiées**. Elles n'existent que dans `POSSAD-Off`,
+que chaque dépôt d'entreprise lit dans son dossier `possad/`. Pour profiter d'une nouvelle version des agents,
+il suffit de mettre ce clone à jour (`git pull` dans `possad/`).
+
+✅ **[H16] validée** : le « sous-module » Git (la façon officielle d'inclure un dépôt dans un autre) n'est **pas** utilisé :
+il figerait la version des agents, mais il est réputé piégeux. Un simple clone ignoré par Git suffit.
 
 ### Règles de confidentialité
 
@@ -317,11 +331,12 @@ la mention « remplacée par DEC-NNN ».
 | H5 | ✅ validée : le Chief of Staff choisit le mode (chaîne par défaut, parallèle si angles indépendants), l'annonce avec justification et le consigne dans le dossier de tâche | 3 |
 | H6 | ✅ validée : une demande simple peut n'aller qu'à un seul expert, en le signalant | 3 |
 | H7 | ✅ validée : pas de recommandation du Chief of Staff sur les décisions structurantes ; seulement sur demande ou pour un arbitrage mineur | 4 |
-| H8 | ✅ validée : `POSSAD-Off` public (méthode, modèles) + un dépôt privé par entreprise (`company/`, `tasks/`, `private/`) | 5 |
+| H8 | ✅ validée : `POSSAD-Off` public (méthode, modèles) + un dépôt privé par entreprise (`company/`, `documents/`, `tasks/`, `private/`), qui contient un clone de `POSSAD-Off` dans `possad/` | 5 |
 | H9 | ✅ validée : rien de réel dans le dépôt public ; pièces brutes uniquement dans `private/` du dépôt d'entreprise | 5 |
 | H10 | ✅ validée : une décision n'est jamais supprimée, seulement remplacée | 5 |
 | H11 | ✅ validée : un rapport mis à jour se termine par la mention « Modifié le … : ce qui change et pourquoi » | 2.4 |
 | H12 | ✅ validée : les dossiers de tâche sont dans `tasks/AAAA-MM-JJ-sujet-court/` du dépôt privé de l'entreprise | 3.2 |
 | H13 | ✅ validée : le dossier de tâche est créé dès le début de la tâche, et complété à la fin | 3.2 |
-| H14 | ✅ validée : fiches des agents recopiées de `POSSAD-Off` vers chaque dépôt d'entreprise ; automatisation plus tard | 5 |
+| H14 | ✅ validée : fiches des agents jamais recopiées ; chaque dépôt d'entreprise les lit dans son clone `possad/` | 5 |
 | H15 | ✅ validée : dossier `documents/` pour les versions validées du business plan, du pitch deck et des supports de communication | 5 |
+| H16 | ✅ validée : pas de sous-module Git, un simple clone de `POSSAD-Off` ignoré par Git | 5 |
