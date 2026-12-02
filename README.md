@@ -20,12 +20,12 @@ Aucun agent ne signe, ne dépense, n'envoie ni ne déclare quoi que ce soit à l
 
 ## 📌 État actuel
 
-🚧 **Fondations en cours.** Les conventions sont posées ; la liste des agents est en discussion.
+🚧 **Fondations en cours.** Les conventions et le modèle de fonctionnement sont posés ; le premier agent reste à concevoir.
 
 | Élément | État |
 |---|---|
 | Conventions du projet | ✅ validées |
-| Liste et rôles des agents | 🚧 en discussion |
+| Modèle de fonctionnement (agents, rôles, circuit des demandes) | ✅ validé |
 | Agents, modèles de documents, commandes | ❌ à faire |
 
 ## 📂 Structure
@@ -37,7 +37,8 @@ POSSAD-Off/
 ├── AGENTS.md               point d'entrée pour Codex → renvoie vers les conventions
 └── docs/
     ├── README.md           présentation du dossier docs
-    └── conventions.md      toutes les règles du projet (source unique)
+    ├── conventions.md      toutes les règles du projet (source unique)
+    └── operating-model.md  modèle de fonctionnement des agents
 ```
 
 ## 🚀 Démarrer
@@ -62,7 +63,7 @@ Le détail et les exemples sont dans [`docs/conventions.md`](docs/conventions.md
 ## 🗺️ Feuille de route
 
 1. ✅ **Conventions** : nommage, commits, branches, README.
-2. 🚧 **Modèle de fonctionnement** : valider la liste des agents, leurs périmètres et le circuit des demandes.
+2. ✅ **Modèle de fonctionnement** : liste des agents, leurs périmètres et le circuit des demandes ([`docs/operating-model.md`](docs/operating-model.md)).
 3. ❌ **Agent pilote** : concevoir un premier agent, le tester sur un cas réel, puis en tirer le modèle de fiche.
 4. ❌ **Comité complet** : autres agents, modèles de documents, mémoire de l'entreprise, commandes.
 5. ❌ **Application** : envisager une vraie interface, en s'appuyant sur la [méthode BMAD](https://docs.bmad-method.org).
