@@ -1,7 +1,7 @@
 ---
 titre: Conventions du projet POSSAD-Off
 statut: valide
-mis-a-jour: 2026-11-26
+mis-a-jour: 2026-12-02
 ---
 
 # Conventions du projet POSSAD-Off
@@ -331,7 +331,10 @@ au lieu de le présenter comme conforme.
   **uniquement dans `private/`**, jamais dans un commit.
 - Un agent qui rencontre une donnée sensible hors de `private/` DOIT le signaler avant tout commit.
 - Le dépôt est **public** : tout fichier commité, et tout l'historique, est lisible par n'importe qui.
-  Le contenu versionné DOIT rester générique et anonymisé ; les vraies données de l'entreprise vivent dans `private/`.
+  Le contenu versionné DOIT rester générique et anonymisé.
+- Les vraies données d'une entreprise (profil, chiffres, décisions, risques, dossiers de tâche) vivent dans un
+  **dépôt privé dédié à cette entreprise**, jamais dans ce dépôt (voir `docs/operating-model.md`, section 5).
+  Dans ce dépôt privé aussi, les pièces brutes ci-dessus restent dans un dossier `private/` ignoré par Git.
 - Le contrôle automatique des secrets ne repère que les mots de passe, clés et jetons. Il ne repère **pas** un nom
   de client, un montant ou une donnée de salarié : l'anonymisation reste vérifiée à la relecture de chaque PR.
 
