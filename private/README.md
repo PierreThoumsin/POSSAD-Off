@@ -2,28 +2,23 @@
 
 ## 🎯 Rôle
 
-Emplacement local des **dépôts privés des entreprises** accompagnées par POSSAD-Off.
-Tout ce dossier est ignoré par Git, sauf ce `README.md` : rien d'autre n'est jamais publié.
+Dossier de sécurité : tout ce qu'il contient est ignoré par Git, sauf ce `README.md`.
+Dans POSSAD-Off, dépôt public, il n'a pas vocation à recevoir des données.
 
-## 📂 Contenu
+## ⚠️ Où vont les vraies données
 
-Chaque sous-dossier est le **clone d'un dépôt privé** distant, un par entreprise :
+Chaque entreprise a son **propre dépôt privé**. C'est ce dépôt qu'on ouvre pour travailler,
+et c'est **lui** qui contient POSSAD-Off, cloné dans un dossier `possad/` ignoré par Git :
 
 ```text
-private/
-├── README.md          ce fichier, seul fichier publié
-└── acme-company/      clone du dépôt privé d'une entreprise (exemple fictif)
-    ├── company/       mémoire de l'entreprise
-    ├── documents/     documents de référence validés
-    ├── tasks/         dossiers de tâche
-    └── private/       pièces brutes, ignorées par Git dans ce dépôt aussi
+acme-company/          dépôt privé de l'entreprise (exemple fictif)
+├── CLAUDE.md
+├── company/
+├── documents/
+├── tasks/
+├── private/           pièces brutes, ignorées par Git
+└── possad/            clone de POSSAD-Off, ignoré par Git
 ```
-
-## 🚀 Ajouter une entreprise
-
-1. Créer sur GitHub un dépôt **privé** pour l'entreprise.
-2. Le cloner ici : `git clone <adresse-du-depot-prive> private/<nom-du-depot>`.
-3. Enregistrer et pousser ses modifications **depuis ce sous-dossier** : elles vont dans le dépôt de l'entreprise, jamais dans POSSAD-Off.
 
 ## 📏 Règles
 
