@@ -231,6 +231,11 @@ acme-company/
 └── private/        pièces brutes sensibles, ignoré par Git, jamais envoyé sur GitHub
 ```
 
+**Où se trouve le dépôt d'entreprise en local.** Il est cloné dans le dossier `private/` de `POSSAD-Off`,
+par exemple `POSSAD-Off/private/acme-company/`. Ce dossier est ignoré par Git, noms compris : le dépôt d'entreprise
+n'est sauvegardé que dans son propre dépôt privé. En ouvrant `POSSAD-Off`, les agents voient donc à la fois
+leurs fiches et la mémoire de l'entreprise. Le mode d'emploi est dans `private/README.md`.
+
 Pourquoi deux dépôts : les données réelles sont **sauvegardées et historisées** sur GitHub (ce qu'un dossier ignoré par Git ne permet pas),
 la séparation avec le dépôt public est nette, et chaque entreprise a sa mémoire, sans mélange.
 

@@ -43,7 +43,7 @@ Un nom de fichier ou de dossier DOIT être :
 |---|---|
 | `README.md`, `LICENSE`, `CLAUDE.md`, `AGENTS.md` | noms imposés par GitHub, Claude Code et Codex |
 | `SKILL.md`, `.github/…` et autres fichiers d'outils | format imposé par l'outil |
-| contenu de `private/` | données personnelles, jamais versionnées |
+| contenu de `private/` | dépôts privés des entreprises, jamais versionnés ici |
 
 ### Éléments numérotés ou datés
 
@@ -325,8 +325,8 @@ au lieu de le présenter comme conforme.
 
 ## 7. Données sensibles
 
-- Tout le contenu du dossier `private/` est **ignoré par Git** (`.gitignore`), **sauf** les `README.md` et `.gitkeep`
-  qui décrivent sa structure. Ces fichiers NE DOIVENT contenir **aucune donnée sensible**.
+- Tout le contenu du dossier `private/` est **ignoré par Git** (`.gitignore`), noms de sous-dossiers compris,
+  **sauf** `private/README.md`, qui explique son rôle. Ce fichier NE DOIT contenir **aucune donnée réelle**.
 - Pièces d'identité, relevés bancaires, contrats non publics, données personnelles de salariés ou de clients :
   **uniquement dans `private/`**, jamais dans un commit.
 - Un agent qui rencontre une donnée sensible hors de `private/` DOIT le signaler avant tout commit.
@@ -334,6 +334,7 @@ au lieu de le présenter comme conforme.
   Le contenu versionné DOIT rester générique et anonymisé.
 - Les vraies données d'une entreprise (profil, chiffres, décisions, risques, dossiers de tâche) vivent dans un
   **dépôt privé dédié à cette entreprise**, jamais dans ce dépôt (voir `docs/operating-model.md`, section 5).
+  Ce dépôt privé est cloné en local dans `private/<nom-du-depot>/` : il y reste ignoré par POSSAD-Off.
   Dans ce dépôt privé aussi, les pièces brutes ci-dessus restent dans un dossier `private/` ignoré par Git.
 - Le contrôle automatique des secrets ne repère que les mots de passe, clés et jetons. Il ne repère **pas** un nom
   de client, un montant ou une donnée de salarié : l'anonymisation reste vérifiée à la relecture de chaque PR.
