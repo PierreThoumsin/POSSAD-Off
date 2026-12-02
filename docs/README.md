@@ -9,6 +9,7 @@ Documents de référence du projet : les règles et la méthode qui s'appliquent
 | Fichier | Contenu | Statut |
 |---|---|---|
 | `conventions.md` | toutes les règles du projet : langue, nommage, en-tête YAML, README, branches, Pull Requests, commits, données sensibles | ✅ valide |
+| `operating-model.md` | modèle de fonctionnement : agents et rôles, hiérarchie, circuit d'une demande, avis contradictoires, mémoire de l'entreprise | ✅ valide |
 
 ## 📏 Règles
 
