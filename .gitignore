@@ -1,7 +1,5 @@
-# Données sensibles : tout le contenu de private/ est ignoré...
-/private/**
-# ...sauf les dossiers (pour que Git puisse y descendre)
-!/private/**/
-# ...et les fichiers de structure documentaire, sans aucune donnée sensible
-!/private/**/README.md
-!/private/**/.gitkeep
+# Données sensibles : tout le contenu de private/ est ignoré, noms de dossiers compris.
+# On y clone les dépôts privés des entreprises : ils sont sauvegardés dans leur propre dépôt, jamais ici.
+/private/*
+# Seul le README de premier niveau est publié : il explique la règle, sans aucune donnée réelle.
+!/private/README.md
