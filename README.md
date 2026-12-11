@@ -20,13 +20,15 @@ Aucun agent ne signe, ne dépense, n'envoie ni ne déclare quoi que ce soit à l
 
 ## 📌 État actuel
 
-🚧 **Fondations en cours.** Les conventions et le modèle de fonctionnement sont posés ; le premier agent reste à concevoir.
+🚧 **Agent pilote en cours.** Les conventions et le modèle de fonctionnement sont posés ; la fiche de l'expert juridique est à tester.
 
 | Élément | État |
 |---|---|
 | Conventions du projet | ✅ validées |
 | Modèle de fonctionnement (agents, rôles, circuit des demandes) | ✅ validé |
-| Agents, modèles de documents, commandes | ❌ à faire |
+| Agent pilote : expert juridique (`agents/legal.md`) | 🚧 à tester sur un cas réel |
+| Modèle de profil d'entreprise (`templates/company/`) | 🚧 premier modèle |
+| Autres agents, modèles de documents, commandes | ❌ à faire |
 
 ## 📂 Structure
 
@@ -35,10 +37,17 @@ POSSAD-Off/
 ├── README.md               présentation du projet (ce fichier)
 ├── CLAUDE.md               point d'entrée pour Claude Code → renvoie vers les conventions
 ├── AGENTS.md               point d'entrée pour Codex → renvoie vers les conventions
-└── docs/
-    ├── README.md           présentation du dossier docs
-    ├── conventions.md      toutes les règles du projet (source unique)
-    └── operating-model.md  modèle de fonctionnement des agents
+├── agents/
+│   ├── README.md           présentation du dossier agents
+│   └── legal.md            fiche de l'expert juridique (agent pilote)
+├── docs/
+│   ├── README.md           présentation du dossier docs
+│   ├── conventions.md      toutes les règles du projet (source unique)
+│   └── operating-model.md  modèle de fonctionnement des agents
+└── templates/
+    ├── README.md           présentation du dossier templates
+    └── company/
+        └── company-profile.md  profil d'entreprise vide, sert de questionnaire de paramétrage
 ```
 
 ## 🚀 Démarrer
@@ -64,7 +73,7 @@ Le détail et les exemples sont dans [`docs/conventions.md`](docs/conventions.md
 
 1. ✅ **Conventions** : nommage, commits, branches, README.
 2. ✅ **Modèle de fonctionnement** : liste des agents, leurs périmètres et le circuit des demandes ([`docs/operating-model.md`](docs/operating-model.md)).
-3. ❌ **Agent pilote** : concevoir un premier agent, le tester sur un cas réel, puis en tirer le modèle de fiche.
+3. 🚧 **Agent pilote** : concevoir un premier agent, le tester sur un cas réel, puis en tirer le modèle de fiche.
 4. ❌ **Comité complet** : autres agents, modèles de documents, mémoire de l'entreprise, commandes.
 5. ❌ **Application** : envisager une vraie interface, en s'appuyant sur la [méthode BMAD](https://docs.bmad-method.org).
 
