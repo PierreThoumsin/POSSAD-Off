@@ -44,6 +44,10 @@ _Langue des rapports et des actes._
 
 Les agents ne posent ces questions que si leur tâche en a besoin.
 
+### Dirigeant
+
+_Nationalité et pays de résidence : dans certains pays, ils changent les démarches et les impôts._
+
 ### Fiscalité
 
 _Régime d'imposition des bénéfices, régime de TVA, date de clôture de l'exercice, devise._
