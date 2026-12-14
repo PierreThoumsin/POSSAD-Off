@@ -28,6 +28,7 @@ Aucun agent ne signe, ne dépense, n'envoie ni ne déclare quoi que ce soit à l
 | Modèle de fonctionnement (agents, rôles, circuit des demandes) | ✅ validé |
 | Agent pilote : expert juridique (`agents/legal.md`) | 🚧 à tester sur un cas réel |
 | Modèle de profil d'entreprise (`templates/company/`) | 🚧 premier modèle |
+| Modèle de dépôt d'entreprise (`templates/company-repo/`) | 🚧 à tester sur un cas réel |
 | Autres agents, modèles de documents, commandes | ❌ à faire |
 
 ## 📂 Structure
@@ -46,8 +47,9 @@ POSSAD-Off/
 │   └── operating-model.md  modèle de fonctionnement des agents
 └── templates/
     ├── README.md           présentation du dossier templates
-    └── company/
-        └── company-profile.md  profil d'entreprise vide, sert de questionnaire de paramétrage
+    ├── company/
+    │   └── company-profile.md  profil d'entreprise vide, sert de questionnaire de paramétrage
+    └── company-repo/       fichiers de départ d'un dépôt d'entreprise privé
 ```
 
 ## 🚀 Démarrer
