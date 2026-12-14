@@ -21,6 +21,11 @@
 #     d'affaires, nom de salarié) : l'anonymisation reste à ta relecture.
 #   - Ça ne contrôle pas les fichiers ignorés par Git (dossier private/).
 #
+# DEPUIS UN DÉPÔT D'ENTREPRISE
+#   Un dépôt d'entreprise peut appeler ce workflow (déclencheur workflow_call) :
+#   ses fichiers sont alors contrôlés avec le script de POSSAD-Off, lu sur main.
+#   Les règles restent ainsi écrites à un seul endroit.
+#
 # OÙ VOIR LE RÉSULTAT
 #   Dans la PR, zone "Checks", puis "Details" en cas d'échec. Les erreurs sont
 #   aussi affichées à côté du fichier concerné, dans l'onglet "Files changed".
@@ -34,6 +39,12 @@ name: Check Files
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  # Appel depuis un autre dépôt (dépôt d'entreprise), voir l'en-tête.
+  workflow_call:
+
+# Dépôt de la méthode : quand le workflow tourne ailleurs, le script vient d'ici.
+env:
+  METHOD_REPO: PierreThoumsin/POSSAD-Off
 
 # DROITS donnés aux jobs : lecture du code seulement, rien d'autre.
 permissions:
@@ -49,8 +60,21 @@ jobs:
     steps:
       - name: Récupérer le code de la PR
         uses: actions/checkout@v5
+      - name: Récupérer le script de POSSAD-Off (dépôt d'entreprise)
+        if: github.repository != env.METHOD_REPO
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.METHOD_REPO }}
+          ref: main
+          path: .possad-off
+          sparse-checkout: .github/scripts/check-files.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Vérifier les noms
-        run: python3 .github/scripts/check-files.py names
+        run: |
+          script=.github/scripts/check-files.py
+          if [ -d .possad-off ]; then script=.possad-off/$script; fi
+          python3 "$script" names
 
   # ---------------------------------------------------------------------------
   # JOB 2 : en-tête YAML des documents de référence (docs/, hors README.md)
@@ -61,8 +85,21 @@ jobs:
     steps:
       - name: Récupérer le code de la PR
         uses: actions/checkout@v5
+      - name: Récupérer le script de POSSAD-Off (dépôt d'entreprise)
+        if: github.repository != env.METHOD_REPO
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.METHOD_REPO }}
+          ref: main
+          path: .possad-off
+          sparse-checkout: .github/scripts/check-files.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Vérifier les en-têtes
-        run: python3 .github/scripts/check-files.py headers
+        run: |
+          script=.github/scripts/check-files.py
+          if [ -d .possad-off ]; then script=.possad-off/$script; fi
+          python3 "$script" headers
 
   # ---------------------------------------------------------------------------
   # JOB 3 : émojis en tête des titres # et ## de chaque README.md
@@ -73,8 +110,21 @@ jobs:
     steps:
       - name: Récupérer le code de la PR
         uses: actions/checkout@v5
+      - name: Récupérer le script de POSSAD-Off (dépôt d'entreprise)
+        if: github.repository != env.METHOD_REPO
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.METHOD_REPO }}
+          ref: main
+          path: .possad-off
+          sparse-checkout: .github/scripts/check-files.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Vérifier les titres
-        run: python3 .github/scripts/check-files.py readmes
+        run: |
+          script=.github/scripts/check-files.py
+          if [ -d .possad-off ]; then script=.possad-off/$script; fi
+          python3 "$script" readmes
 
   # ---------------------------------------------------------------------------
   # JOB 4 : aucun secret dans l'historique (dépôt public : tout est visible)

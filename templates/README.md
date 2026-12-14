@@ -9,7 +9,7 @@ Modèles vides à copier dans le dépôt privé d'une entreprise. Ils ne contien
 | Fichier | Contenu |
 |---|---|
 | `company/company-profile.md` | profil de l'entreprise, qui sert aussi de questionnaire de paramétrage |
-| `company-repo/` | fichiers de départ d'un dépôt d'entreprise : `README.md`, `CLAUDE.md`, `.gitignore` |
+| `company-repo/` | fichiers de départ d'un dépôt d'entreprise : `README.md`, `CLAUDE.md`, `.gitignore`, `.github/` |
 
 ## 📏 Règles
 

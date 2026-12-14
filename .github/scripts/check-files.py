@@ -48,7 +48,8 @@ def error(path, message):
 def check_names(files):
     errors = 0
     for path in files:
-        if path.startswith(TOOL_DIRS):
+        # Dossier d'outil, à la racine ou dans un modèle (templates/company-repo/.github/).
+        if any(f"/{d}" in f"/{path}" for d in TOOL_DIRS):
             continue
         for part in path.split("/"):
             # Fichiers de configuration cachés : .gitignore, .gitkeep…
@@ -78,9 +79,10 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def needs_header(path):
-    # Documents de docs/, sauf les README.md.
+    # Documents de docs/ et, dans un dépôt d'entreprise, de company/
+    # (profil, chiffres clés, registres), sauf les README.md.
     return (
-        path.startswith("docs/")
+        path.startswith(("docs/", "company/"))
         and path.endswith(".md")
         and not path.endswith("README.md")
     )

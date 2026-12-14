@@ -30,6 +30,7 @@ Sans `possad/`, ce dépôt n'a pas d'agents. Pour mettre les agents à jour : `g
 ```text
 .
 ├── CLAUDE.md     charge la méthode depuis possad/
+├── .github/      modèle de PR et appel des contrôles de POSSAD-Off
 ├── company/      profil, chiffres clés, registres des décisions et des risques
 ├── documents/    versions validées : business plan, pitch deck, supports
 ├── tasks/        un dossier par tâche : AAAA-MM-JJ-sujet-court/
@@ -38,3 +39,8 @@ Sans `possad/`, ce dépôt n'a pas d'agents. Pour mettre les agents à jour : `g
 ```
 
 `documents/` et `tasks/` sont créés à leur premier usage.
+
+## 📏 Règles
+
+Les conventions de POSSAD-Off s'appliquent ici. Chaque PR est contrôlée par les workflows de POSSAD-Off,
+appelés depuis `.github/workflows/possad-checks.yml` : aucune règle n'est recopiée dans ce dépôt.
