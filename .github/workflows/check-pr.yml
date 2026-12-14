@@ -27,6 +27,11 @@
 #   - Ça ne contrôle pas les fichiers : c'est le rôle de check-files.yml.
 #   - Ça ne vérifie pas que le texte est écrit en français : ça reste à ta relecture.
 #
+# DEPUIS UN DÉPÔT D'ENTREPRISE
+#   Un dépôt d'entreprise peut appeler ce workflow (déclencheur workflow_call).
+#   Les listes sont alors lues dans les conventions de POSSAD-Off (main), et
+#   le job 4 compare le modèle de PR du dépôt d'entreprise à ces conventions.
+#
 # OÙ VOIR LE RÉSULTAT
 #   Dans la PR, en bas : la zone "Checks". En cas d'échec, clique sur "Details"
 #   pour lire le message d'erreur (les lignes qui commencent par ::error:: sont
@@ -46,6 +51,12 @@ on:
     #                GitHub les attend sur chaque nouveau commit)
     # reopened    : quand une PR fermée est rouverte
     types: [opened, edited, synchronize, reopened]
+  # Appel depuis un autre dépôt (dépôt d'entreprise), voir l'en-tête.
+  workflow_call:
+
+# Dépôt de la méthode : quand le workflow tourne ailleurs, les conventions viennent d'ici.
+env:
+  METHOD_REPO: PierreThoumsin/POSSAD-Off
 
 # DROITS donnés par défaut aux jobs sur le dépôt : aucun.
 # Seuls les jobs qui doivent lire des fichiers (0 et 4) reçoivent "contents: read".
@@ -77,10 +88,12 @@ jobs:
       allowed: ${{ steps.read.outputs.allowed }}
     steps:
       # Télécharge uniquement docs/conventions.md, tel qu'il est sur main, dans le dossier base/.
+      # Depuis un dépôt d'entreprise : les conventions de POSSAD-Off, sur main.
       - name: Récupérer les conventions de main
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          repository: ${{ env.METHOD_REPO }}
+          ref: ${{ github.repository == env.METHOD_REPO && github.event.pull_request.base.sha || 'main' }}
           path: base
           sparse-checkout: docs/conventions.md
           sparse-checkout-cone-mode: false
@@ -345,10 +358,24 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
+      # Depuis un dépôt d'entreprise : il n'a pas ses propres conventions,
+      # son modèle de PR est comparé à celles de POSSAD-Off (main).
+      - name: Récupérer les conventions de POSSAD-Off (dépôt d'entreprise)
+        if: github.repository != env.METHOD_REPO
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.METHOD_REPO }}
+          ref: main
+          path: .possad-off
+          sparse-checkout: docs/conventions.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
       - name: Comparer le modèle aux conventions
         shell: bash
         run: |
           conventions=docs/conventions.md
+          if [ -d .possad-off ]; then conventions=.possad-off/docs/conventions.md; fi
           template=.github/pull_request_template.md
 
           # Même lecture du tableau des sections que dans le job 0.

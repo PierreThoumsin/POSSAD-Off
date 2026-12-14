@@ -1,0 +1,29 @@
+# =============================================================================
+# possad-checks.yml : contrôles de POSSAD-Off appliqués à ce dépôt d'entreprise.
+#
+# Ce fichier ne contient aucune règle : il appelle les deux workflows de
+# POSSAD-Off, qui lisent les règles dans les conventions de POSSAD-Off (main).
+# Une règle modifiée dans POSSAD-Off s'applique donc ici sans rien recopier.
+#
+# Dans un dépôt privé en offre gratuite, GitHub ne permet pas de rendre ces
+# contrôles obligatoires : un voyant rouge avertit, mais ne bloque pas la fusion.
+# =============================================================================
+
+name: Contrôles POSSAD
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+# Lecture seule : les contrôles ne modifient rien.
+permissions:
+  contents: read
+
+jobs:
+  # Branche, titre et description de la PR.
+  pr:
+    uses: PierreThoumsin/POSSAD-Off/.github/workflows/check-pr.yml@main
+
+  # Noms de fichiers, en-têtes YAML, émojis des README, secrets.
+  files:
+    uses: PierreThoumsin/POSSAD-Off/.github/workflows/check-files.yml@main
