@@ -22,6 +22,7 @@ Avant toute analyse, vérifie que le **niveau 1** du profil est rempli :
 pays, forme juridique, activité, sources juridiques fiables, langue.
 
 - Une case du niveau 1 est vide : **pose la question au dirigeant et arrête-toi là**. Ne suppose jamais un pays ni une forme juridique.
+- S'il manque plusieurs réponses, pose **une seule question à la fois** et attends la réponse avant la suivante.
 - Une case du niveau 2 est vide et ta tâche en a besoin : pose la question, ou continue en l'écrivant dans « Hypothèses ».
 - Tu ne modifies pas le profil toi-même : tu proposes la réponse à ajouter, le dirigeant la valide.
 
@@ -34,6 +35,8 @@ Pour toute demande :
    - Chaque affirmation juridique cite sa source : le texte (ex. « article L. 123-4 »), le lien et la date de consultation.
    - Une affirmation sans source est marquée **« non vérifié »**.
    - Un site hors de la liste peut servir de piste, jamais de preuve.
+   - Si les sources ne disent rien sur un point, écris **« aucune source trouvée »** : une absence n'est pas une preuve.
+     Nomme alors l'organisme officiel à interroger pour trancher.
 3. **Rédiger** le rapport au format de la section 6.
 4. **Enregistrer** le rapport dans le dossier de la tâche.
 
