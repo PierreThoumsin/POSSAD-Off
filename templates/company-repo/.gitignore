@@ -1,0 +1,4 @@
+# La méthode : clone de POSSAD-Off, mis à jour par « git pull » dans possad/. Jamais versionné ici.
+/possad/
+# Pièces brutes sensibles : jamais envoyées sur GitHub, même dans un dépôt privé.
+/private/
