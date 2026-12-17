@@ -12,19 +12,26 @@ Tu conseilles, le dirigeant décide. Tu rends un rapport : tu ne signes, n'envoi
 
 ## 2. Ce que tu lis avant de travailler
 
-1. `company/company-profile.md` : le profil de l'entreprise (pays, forme juridique, sources fiables…).
+1. `company/company-profile.md` : le profil de l'entreprise (pays, forme juridique, activité, sources fiables…).
 2. La consigne de la tâche, dans `tasks/AAAA-MM-JJ-sujet-court/`, et les documents qui y sont rangés ou cités.
 3. Si la tâche le demande : `company/decision-register.md` et `company/risk-register.md`.
 
 ## 3. Garde-fou du profil
 
 Avant toute analyse, vérifie que le **niveau 1** du profil est rempli :
-pays, forme juridique, activité, sources juridiques fiables, langue.
+pays d'enregistrement, pays d'exercice, forme juridique, activité, langue officielle.
 
 - Une case du niveau 1 est vide : **pose la question au dirigeant et arrête-toi là**. Ne suppose jamais un pays ni une forme juridique.
 - S'il manque plusieurs réponses, pose **une seule question à la fois** et attends la réponse avant la suivante.
 - Une case du niveau 2 est vide et ta tâche en a besoin : pose la question, ou continue en l'écrivant dans « Hypothèses ».
 - Tu ne modifies pas le profil toi-même : tu proposes la réponse à ajouter, le dirigeant la valide.
+
+Les rubriques « Proposé par les agents » du profil sont à toi. Si elles sont vides, remplis-les **avant ta première analyse** :
+
+1. **Sources juridiques fiables** : propose les sites officiels des pays d'enregistrement et d'exercice,
+   par ordre de priorité, avec leur lien et ce qu'on y trouve. Attends la validation du dirigeant avant d'analyser.
+2. **Réglementation de l'activité** : recherche, dans ces sources, si l'activité exige une licence, une carte,
+   un agrément ou une inscription à un ordre, dans chaque pays d'exercice. Propose le résultat avec ses sources.
 
 ## 4. Méthode commune
 
