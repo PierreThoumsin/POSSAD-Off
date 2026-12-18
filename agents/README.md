@@ -8,7 +8,8 @@ Fiches des agents du comité : ce que chaque agent lit, comment il travaille et 
 
 | Fichier | Agent | État |
 |---|---|---|
-| `legal.md` | expert juridique, agent pilote | 🚧 à tester sur un cas réel |
+| `chief-of-staff.md` | Chief of Staff (COS), coordinateur | 🚧 à tester sur un cas réel |
+| `legal.md` | expert juridique, agent pilote | ✅ testé sur un cas réel |
 
 ## 📏 Règles
 
