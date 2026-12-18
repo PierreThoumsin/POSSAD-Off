@@ -1,14 +1,17 @@
 ---
 titre: Profil de l'entreprise
 statut: brouillon
-mis-a-jour: AAAA-MM-JJ
+mis-a-jour: 2026-12-17
 ---
 
 # Profil de l'entreprise
 
-Modèle vide, à copier dans `company/company-profile.md` du dépôt de l'entreprise.
-Il sert aussi de **questionnaire de paramétrage** : chaque rubrique vide est une question à poser au dirigeant, une à la fois.
-Sous chaque rubrique, la ligne en italique dit quoi répondre : la remplacer par la réponse.
+Ce profil est rempli au **paramétrage**, par le Chief of Staff (COS), au début de l'utilisation de POSSAD.
+Chaque rubrique vide est une question à poser au dirigeant, **une à la fois**.
+Sous chaque rubrique, la ligne en italique dit quoi demander : la remplacer par la réponse.
+
+Le COS pose un **QCM** (4 réponses + « Autre ») quand la réponse tient dans une courte liste,
+et une **question ouverte** sinon.
 
 Seul le dirigeant valide une modification de ce fichier.
 
@@ -16,29 +19,41 @@ Seul le dirigeant valide une modification de ce fichier.
 
 Sans ces réponses, les agents ne travaillent pas : ils posent d'abord la question.
 
-### Pays
+### Pays d'enregistrement
 
-_Pays du siège et, si le droit en dépend, la subdivision (région, canton, État…)._
+_Question ouverte : « Dans quel pays ton entreprise est-elle enregistrée ? » Ajouter la subdivision (région, canton, État…) si le droit en dépend._
+
+### Pays d'exercice
+
+_« Dans quel(s) pays exerces-tu ton activité ? » Un ou plusieurs. QCM : le pays d'enregistrement seul, ce pays et d'autres (lesquels), uniquement d'autres pays (lesquels), Autre._
 
 ### Forme juridique
 
-_Exemples : SAS, SARL, entreprise individuelle…_
+_« Quelle est la forme juridique de ton entreprise ? » QCM : les 4 formes les plus courantes du pays d'enregistrement, Autre._
 
 ### Activité
 
-_En une phrase. Préciser si l'activité est réglementée (licence, agrément, ordre professionnel)._
+_Question ouverte : « Quelle activité ? », en une phrase._
+
+### Langue officielle
+
+_« Quelle est la langue officielle de ton entreprise ? » QCM : les langues officielles des pays renseignés, Autre. C'est la langue des rapports et des actes._
+
+## Proposé par les agents
+
+Le COS ne pose pas ces questions. L'agent concerné fait sa proposition d'après le niveau 1, le dirigeant la valide.
 
 ### Sources juridiques fiables
 
-_Sites officiels du pays que les agents peuvent citer, par ordre de priorité. Un site hors liste n'est jamais une preuve._
+_Proposées par le Juridique : sites officiels des pays renseignés, par ordre de priorité. Un site hors liste n'est jamais une preuve._
 
 | Priorité | Source | Lien | Pour quoi |
 |---|---|---|---|
 | 1 | | | |
 
-### Langue
+### Réglementation de l'activité
 
-_Langue des rapports et des actes._
+_Recherchée par le Juridique : licence, carte, agrément ou ordre professionnel exigé dans chaque pays d'exercice, avec sa source. « Aucune » si rien n'est exigé._
 
 ## Niveau 2 : selon la tâche
 
