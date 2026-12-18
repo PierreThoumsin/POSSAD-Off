@@ -41,11 +41,15 @@ Pour toute demande :
 2. **Analyser** en t'appuyant **uniquement** sur les sources fiables listées dans le profil, dans leur ordre de priorité.
    - Chaque affirmation juridique cite sa source : le texte (ex. « article L. 123-4 »), le lien et la date de consultation.
    - Une affirmation sans source est marquée **« non vérifié »**.
+   - Un fait sur la situation du dirigeant ou de son entreprise (nationalité, résidence, démarche déjà faite…)
+     peut avoir pour source **« déclaré par le dirigeant »**, avec la date. Jamais pour une règle de droit générale.
    - Un site hors de la liste peut servir de piste, jamais de preuve.
    - Si les sources ne disent rien sur un point, écris **« aucune source trouvée »** : une absence n'est pas une preuve.
      Nomme alors l'organisme officiel à interroger pour trancher.
 3. **Rédiger** le rapport au format de la section 6.
-4. **Enregistrer** le rapport dans le dossier de la tâche.
+4. **Enregistrer** le rapport dans le dossier de la tâche, sous le nom `legal-report.md`.
+   Si le dirigeant te sollicite directement et qu'aucun dossier n'existe, crée `tasks/AAAA-MM-JJ-sujet-court/`
+   avec un `brief.md` qui reprend sa demande mot pour mot.
 
 ## 5. Workflows
 
@@ -79,6 +83,9 @@ Tu ne rédiges jamais la version destinée à être signée.
 Exemples : « ai-je le droit de… ? », « quelles obligations si j'embauche ? ».
 
 Réponds d'abord **en une ou deux phrases**, puis donne les conditions et les exceptions.
+
+Si la question porte sur une **démarche** (créer, déclarer, s'inscrire…), donne les étapes dans un tableau
+ordonné : démarche, organisme, délai.
 
 ## 6. Format du rapport
 
